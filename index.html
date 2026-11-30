@@ -687,7 +687,7 @@
                 rel="noopener"
                 class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/20"
               >
-                <iconify-icon :icon="contact.icon" class="text-xl" aria-hidden="true"></iconify-icon>
+                <iconify-icon :icon="contact.icon" class="text-xl" :class="contact.iconClass" aria-hidden="true"></iconify-icon>
                 {{ contact.label }}
               </a>
             </div>
@@ -797,6 +797,7 @@
               { label: "Instagram", href: "https://instagram.com/zdnnaaf_", icon: "skill-icons:instagram" },
               { label: "LinkedIn", href: "https://www.linkedin.com/in/zidan-nafiil-64213338a/", icon: "skill-icons:linkedin" },
               { label: "CodeBoost Creative", href: "https://www.codeboost.id", icon: "solar:code-square-bold-duotone" },
+              { label: "Server Uptime", href: "https://stats.uptimerobot.com/Yy3IzSOPV2", icon: "solar:server-square-bold-duotone", iconClass: "text-emerald-400" },
             ],
           };
         },
