@@ -12,6 +12,7 @@ Mahasiswa Sistem Informasi UIN Sunan Ampel Surabaya angkatan 2026, developer, da
 [![Followers](https://img.shields.io/github/followers/ZidanNaaf?label=Followers&style=for-the-badge&color=2563eb&logo=github)](https://github.com/ZidanNaaf?tab=followers)
 [![Focus](https://img.shields.io/badge/Focus-Web%20%7C%20IoT%20%7C%20Networking-0f172a?style=for-the-badge)](#)
 [![Portfolio](https://img.shields.io/badge/Portfolio-www.zdnnaaf.my.id-0f766e?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.zdnnaaf.my.id)
+[![Server Uptime](https://img.shields.io/badge/Server%20Uptime-Status-10b981?style=for-the-badge&logo=uptimerobot&logoColor=white)](https://stats.uptimerobot.com/Yy3IzSOPV2)
 
 </div>
 
@@ -159,6 +160,7 @@ Beberapa project di bawah ini sudah pernah saya kerjakan. Empat di antaranya sud
 [![Instagram](https://img.shields.io/badge/Instagram-@zdnnaaf_-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/zdnnaaf_)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Zidan%20Nafiil-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/zidan-nafiil-64213338a/)
 [![CodeBoost](https://img.shields.io/badge/CodeBoost-Creative-2563eb?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.codeboost.id)
+[![Server Uptime](https://img.shields.io/badge/Server%20Uptime-UptimeRobot-10b981?style=for-the-badge&logo=uptimerobot&logoColor=white)](https://stats.uptimerobot.com/Yy3IzSOPV2)
 
 </div>
 
