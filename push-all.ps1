@@ -1,5 +1,7 @@
 ﻿# ============================================================
 # push-all.ps1 — Commit & Push semua repo sekaligus
+# Tiap repo (my-porto, codeboost-creative, ZidanNaaf) diperlakukan
+# sebagai repo mandiri — push langsung ke main masing-masing.
 # Usage: .\push-all.ps1 "pesan commit kamu"
 # ============================================================
 
@@ -9,7 +11,14 @@ param(
 )
 
 $Root = $PSScriptRoot
-$Submodules = @("my-porto", "codeboost-creative")
+
+# Daftar semua repo: folder relatif → nama remote/branch tujuan
+$Repos = @(
+    @{ Path = "my-porto";           Label = "my-porto (portofolio pribadi)" },
+    @{ Path = "codeboost-creative"; Label = "codeboost-creative (bisnis)"   },
+    @{ Path = "";                   Label = "ZidanNaaf (GitHub profile)"    }
+)
+
 $HasError = $false
 
 function Write-Step($text) {
@@ -29,54 +38,70 @@ function Write-Err($text) {
     $script:HasError = $true
 }
 
-# ── 1. Commit & push tiap submodule ──────────────────────────
-foreach ($sub in $Submodules) {
-    $path = Join-Path $Root $sub
-    Write-Step "Submodule: $sub"
+foreach ($repo in $Repos) {
+    $repoPath = if ($repo.Path -eq "") { $Root } else { Join-Path $Root $repo.Path }
 
-    if (-not (Test-Path $path)) {
-        Write-Err "Folder tidak ditemukan: $path"
+    Write-Step $repo.Label
+
+    if (-not (Test-Path $repoPath)) {
+        Write-Err "Folder tidak ditemukan: $repoPath"
         continue
     }
 
-    Push-Location $path
+    Push-Location $repoPath
 
-    $changes = git status --porcelain
+    # Pastikan di branch main sebelum commit
+    $currentBranch = git rev-parse --abbrev-ref HEAD 2>$null
+    if ($currentBranch -ne "main") {
+        git checkout main 2>$null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Err "Gagal pindah ke branch main di $($repo.Label)"
+            Pop-Location
+            continue
+        }
+    }
+
+    # Khusus repo parent (ZidanNaaf): exclude perubahan submodule pointer,
+    # hanya commit file nyata (README, .github, dll)
+    if ($repo.Path -eq "") {
+        # Ambil hanya file yang bukan submodule pointer
+        $realChanges = git status --porcelain | Where-Object {
+            $_ -notmatch "^ M (my-porto|codeboost-creative)$"
+        }
+        $changes = $realChanges
+    } else {
+        $changes = git status --porcelain
+    }
+
     if ($changes) {
-        git add .
+        if ($repo.Path -eq "") {
+            # Tambahkan hanya file bukan submodule
+            git diff --name-only HEAD | Where-Object {
+                $_ -notmatch "^(my-porto|codeboost-creative)$"
+            } | ForEach-Object { git add $_ }
+            git diff --cached --name-only --diff-filter=A | ForEach-Object { git add $_ }
+        } else {
+            git add .
+        }
+
         git commit -m $Message
-        if ($LASTEXITCODE -ne 0) { Write-Err "Commit gagal di $sub"; Pop-Location; continue }
+        if ($LASTEXITCODE -ne 0) {
+            Write-Err "Commit gagal di $($repo.Label)"
+            Pop-Location
+            continue
+        }
 
         git push origin main
-        if ($LASTEXITCODE -eq 0) { Write-Ok "Push berhasil → $sub" }
-        else { Write-Err "Push gagal di $sub" }
+        if ($LASTEXITCODE -eq 0) { Write-Ok "Push berhasil → $($repo.Label)" }
+        else { Write-Err "Push gagal di $($repo.Label)" }
     } else {
-        Write-Skip "Tidak ada perubahan di $sub"
+        Write-Skip "Tidak ada perubahan di $($repo.Label)"
     }
 
     Pop-Location
 }
 
-# ── 2. Update pointer submodule + commit & push repo utama ───
-Write-Step "Repo utama: ZidanNaaf"
-Push-Location $Root
-
-$changes = git status --porcelain
-if ($changes) {
-    git add .
-    git commit -m $Message
-    if ($LASTEXITCODE -ne 0) { Write-Err "Commit gagal di repo utama"; Pop-Location; exit 1 }
-
-    git push origin main
-    if ($LASTEXITCODE -eq 0) { Write-Ok "Push berhasil → ZidanNaaf (repo utama)" }
-    else { Write-Err "Push gagal di repo utama" }
-} else {
-    Write-Skip "Tidak ada perubahan di repo utama"
-}
-
-Pop-Location
-
-# ── 3. Ringkasan ─────────────────────────────────────────────
+# ── Ringkasan ─────────────────────────────────────────────────
 Write-Host ""
 if ($HasError) {
     Write-Host "Selesai dengan beberapa error. Cek log di atas." -ForegroundColor Yellow
