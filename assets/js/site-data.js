@@ -120,4 +120,5 @@ window.SITE_CONTACTS = [
   { label: "WhatsApp", href: "https://wa.me/6285608764149", icon: "logos:whatsapp-icon" },
   { label: "Instagram", href: "https://instagram.com/codeboost.creative", icon: "skill-icons:instagram" },
   { label: "Founder Portfolio", href: "https://www.zdnnaaf.my.id/", icon: "solar:user-id-bold-duotone" },
+  { label: "Server Uptime", href: "https://stats.uptimerobot.com/Yy3IzSOPV2", icon: "solar:server-bold-duotone", iconClass: "text-emerald-400" },
 ];
