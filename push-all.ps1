@@ -1,7 +1,11 @@
 ﻿# ============================================================
 # push-all.ps1 — Commit & Push semua repo sekaligus
-# Tiap repo (my-porto, codeboost-creative, ZidanNaaf) diperlakukan
-# sebagai repo mandiri — push langsung ke main masing-masing.
+#
+# Branch tujuan tiap repo:
+#   ZidanNaaf (GitHub profile) → main
+#   codeboost-creative          → codeboost
+#   my-porto                    → my-porto
+#
 # Usage: .\push-all.ps1 "pesan commit kamu"
 # ============================================================
 
@@ -12,36 +16,25 @@ param(
 
 $Root = $PSScriptRoot
 
-# Daftar semua repo: folder relatif → nama remote/branch tujuan
+# Path relatif, label tampilan, branch tujuan di GitHub
 $Repos = @(
-    @{ Path = "my-porto";           Label = "my-porto (portofolio pribadi)" },
-    @{ Path = "codeboost-creative"; Label = "codeboost-creative (bisnis)"   },
-    @{ Path = "";                   Label = "ZidanNaaf (GitHub profile)"    }
+    @{ Path = "my-porto";           Label = "my-porto (portofolio pribadi)"; Branch = "my-porto"  },
+    @{ Path = "codeboost-creative"; Label = "codeboost-creative (bisnis)";   Branch = "codeboost" },
+    @{ Path = "";                   Label = "ZidanNaaf (GitHub profile)";    Branch = "main"      }
 )
 
 $HasError = $false
 
-function Write-Step($text) {
-    Write-Host "`n>>> $text" -ForegroundColor Cyan
-}
-
-function Write-Ok($text) {
-    Write-Host "    [OK] $text" -ForegroundColor Green
-}
-
-function Write-Skip($text) {
-    Write-Host "    [--] $text" -ForegroundColor DarkGray
-}
-
-function Write-Err($text) {
-    Write-Host "    [!!] $text" -ForegroundColor Red
-    $script:HasError = $true
-}
+function Write-Step($text) { Write-Host "`n>>> $text" -ForegroundColor Cyan }
+function Write-Ok($text)   { Write-Host "    [OK] $text" -ForegroundColor Green }
+function Write-Skip($text) { Write-Host "    [--] $text" -ForegroundColor DarkGray }
+function Write-Err($text)  { Write-Host "    [!!] $text" -ForegroundColor Red; $script:HasError = $true }
 
 foreach ($repo in $Repos) {
-    $repoPath = if ($repo.Path -eq "") { $Root } else { Join-Path $Root $repo.Path }
+    $repoPath    = if ($repo.Path -eq "") { $Root } else { Join-Path $Root $repo.Path }
+    $targetBranch = $repo.Branch
 
-    Write-Step $repo.Label
+    Write-Step "$($repo.Label)  →  branch: $targetBranch"
 
     if (-not (Test-Path $repoPath)) {
         Write-Err "Folder tidak ditemukan: $repoPath"
@@ -50,32 +43,38 @@ foreach ($repo in $Repos) {
 
     Push-Location $repoPath
 
-    # Pastikan di branch main sebelum commit
+    # ── Pastikan branch tujuan ada & aktif ──────────────────
     $currentBranch = git rev-parse --abbrev-ref HEAD 2>$null
-    if ($currentBranch -ne "main") {
-        git checkout main 2>$null
+
+    if ($currentBranch -ne $targetBranch) {
+        # Cek apakah branch sudah ada secara lokal
+        $localBranches = git branch --list $targetBranch
+        if ($localBranches) {
+            git checkout $targetBranch 2>$null
+        } else {
+            # Branch belum ada — buat dari kondisi sekarang
+            git checkout -b $targetBranch 2>$null
+            Write-Ok "Branch '$targetBranch' dibuat baru"
+        }
+
         if ($LASTEXITCODE -ne 0) {
-            Write-Err "Gagal pindah ke branch main di $($repo.Label)"
+            Write-Err "Gagal pindah ke branch '$targetBranch' di $($repo.Label)"
             Pop-Location
             continue
         }
     }
 
-    # Khusus repo parent (ZidanNaaf): exclude perubahan submodule pointer,
-    # hanya commit file nyata (README, .github, dll)
+    # ── Khusus repo parent: skip perubahan submodule pointer ─
     if ($repo.Path -eq "") {
-        # Ambil hanya file yang bukan submodule pointer
-        $realChanges = git status --porcelain | Where-Object {
+        $changes = git status --porcelain | Where-Object {
             $_ -notmatch "^ M (my-porto|codeboost-creative)$"
         }
-        $changes = $realChanges
     } else {
         $changes = git status --porcelain
     }
 
     if ($changes) {
         if ($repo.Path -eq "") {
-            # Tambahkan hanya file bukan submodule
             git diff --name-only HEAD | Where-Object {
                 $_ -notmatch "^(my-porto|codeboost-creative)$"
             } | ForEach-Object { git add $_ }
@@ -91,9 +90,10 @@ foreach ($repo in $Repos) {
             continue
         }
 
-        git push origin main
-        if ($LASTEXITCODE -eq 0) { Write-Ok "Push berhasil → $($repo.Label)" }
-        else { Write-Err "Push gagal di $($repo.Label)" }
+        # Push ke branch tujuan, set upstream otomatis jika baru
+        git push -u origin $targetBranch
+        if ($LASTEXITCODE -eq 0) { Write-Ok "Push berhasil → $($repo.Label) [$targetBranch]" }
+        else                      { Write-Err "Push gagal di $($repo.Label)" }
     } else {
         Write-Skip "Tidak ada perubahan di $($repo.Label)"
     }
