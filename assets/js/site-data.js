@@ -3,7 +3,7 @@
 
 window.SITE_PROJECTS = [
   {
-    icon: "solar:cart-large-bold-duotone",
+    icon: "fa-solid fa-cart-shopping",
     title: "GreenHill Mart",
     description:
       "Marketplace lokal berbasis Laravel dengan transaksi multi-seller, QRIS, wallet GreenSmartPay, chat buyer-seller, dan PWA untuk operasional marketplace.",
@@ -15,7 +15,7 @@ window.SITE_PROJECTS = [
     ],
   },
   {
-    icon: "solar:clipboard-list-bold-duotone",
+    icon: "fa-solid fa-clipboard-list",
     title: "CBT System",
     description:
       "Platform Computer Based Test dengan bank soal premium, pembayaran, voucher, dan pembahasan soal berbasis CodeIgniter 4 — untuk sekolah, bimbel, dan penyelenggara ujian.",
@@ -27,7 +27,7 @@ window.SITE_PROJECTS = [
     ],
   },
   {
-    icon: "solar:user-check-rounded-bold-duotone",
+    icon: "fa-solid fa-user-check",
     title: "E-Voting Pemilihan Ketua",
     description:
       "Sistem e-voting untuk pemilihan ketua organisasi (Pilketos IPNU/IPPNU) berbasis PHP native dan MySQL — real count suara, admin panel, import peserta via Excel, data suara anonim, serta verifikasi wajah pemilih agar tidak bisa memilih dua kali.",
@@ -45,7 +45,7 @@ window.SITE_PROJECTS = [
     ],
   },
   {
-    icon: "solar:book-bold-duotone",
+    icon: "fa-solid fa-book-open",
     title: "LMS System",
     description:
       "Aplikasi manajemen pembelajaran untuk bimbel dan les privat — jadwal, materi, tugas, dan absensi, dibangun dengan CodeIgniter 4, Tailwind CSS, Vite, dan Vue.",
@@ -56,7 +56,7 @@ window.SITE_PROJECTS = [
     ],
   },
   {
-    icon: "solar:letter-bold-duotone",
+    icon: "fa-solid fa-envelope-open-text",
     title: "Administrasi Surat Organisasi",
     description:
       "Sistem pengelolaan surat masuk dan keluar organisasi — penomoran otomatis, disposisi, dan arsip digital agar tertib administrasi.",
@@ -64,7 +64,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:wallet-money-bold-duotone",
+    icon: "fa-solid fa-wallet",
     title: "Dashboard Organisasi & Kas",
     description:
       "Dashboard kas dan kegiatan organisasi — catat pemasukan, pengeluaran, dan laporan keuangan secara transparan.",
@@ -72,7 +72,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:square-academic-cap-bold-duotone",
+    icon: "fa-solid fa-graduation-cap",
     title: "Website Organisasi Sekolah",
     description:
       "Website profil organisasi sekolah — informasi kegiatan, galeri, struktur pengurus, dan kontak resmi.",
@@ -80,7 +80,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:code-square-bold-duotone",
+    icon: "fa-solid fa-code",
     title: "Website CodeBoost Creative",
     description:
       "Landing page studio CodeBoost Creative — layanan jasa website, sistem custom, dan solusi digital dari Gresik.",
@@ -88,7 +88,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:user-id-bold-duotone",
+    icon: "fa-solid fa-id-card",
     title: "Website Portofolio Pribadi",
     description:
       "Website portofolio personal — profil, daftar project, tech stack, sertifikat, dan kontak untuk kolaborasi.",
@@ -96,7 +96,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:qr-code-bold-duotone",
+    icon: "fa-solid fa-qrcode",
     title: "Sistem QR Generator",
     description:
       "Generator kode QR untuk link, teks, dan kebutuhan operasional — cepat, praktis, dan bisa diunduh sebagai gambar.",
@@ -104,7 +104,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:earth-bold-duotone",
+    icon: "fa-solid fa-earth-asia",
     title: "Monitoring Tanah IoT",
     description:
       "Prototype monitoring kondisi tanah berbasis IoT — sensor terhubung ke dashboard web untuk pantau data secara berkala.",
@@ -112,7 +112,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:mixer-bold-duotone",
+    icon: "fa-solid fa-sliders",
     title: "Digital Mixer ESP32",
     description:
       "Prototype digital mixer berbasis ESP32 — kontrol audio sederhana yang terhubung dengan perangkat embedded.",
@@ -120,7 +120,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:bill-list-bold-duotone",
+    icon: "fa-solid fa-file-invoice-dollar",
     title: "Sistem Invoice Online",
     description:
       "Pembuatan dan pengelolaan invoice online — data pelanggan, rincian tagihan, dan status pembayaran yang rapi.",
@@ -128,7 +128,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:wifi-router-bold-duotone",
+    icon: "fa-solid fa-wifi",
     title: "Sistem Billing ISP",
     description:
       "Sistem penagihan layanan internet — data pelanggan, paket langganan, dan pencatatan pembayaran untuk operasional ISP/RT-RW Net.",
@@ -136,7 +136,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:link-bold-duotone",
+    icon: "fa-solid fa-link",
     title: "URL Shortener",
     description:
       "Pemendek tautan sederhana — ubah link panjang jadi pendek agar mudah dibagikan dan dilacak.",
@@ -144,7 +144,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:upload-bold-duotone",
+    icon: "fa-solid fa-cloud-arrow-up",
     title: "Sistem Upload Lomba",
     description:
       "Portal pengumpulan karya lomba — peserta mengunggah berkas, panitia memverifikasi dan mengelola data dalam satu dashboard.",
@@ -152,7 +152,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:face-scan-square-bold-duotone",
+    icon: "fa-solid fa-id-badge",
     title: "Sistem Absensi Wajah",
     description:
       "Prototype absensi berbasis pengenalan wajah — pencatatan kehadiran otomatis tanpa kartu atau sidik jari.",
@@ -160,7 +160,7 @@ window.SITE_PROJECTS = [
     photos: [],
   },
   {
-    icon: "solar:magic-stick-3-bold-duotone",
+    icon: "fa-solid fa-wand-magic-sparkles",
     title: "AI Music Video Project",
     description:
       "Proyek AI music video — generasi visual dan audio berbasis AI untuk konten musik digital.",

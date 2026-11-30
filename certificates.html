@@ -105,6 +105,7 @@
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="assets/css/site.css" />
   </head>
 
@@ -157,7 +158,7 @@
                 class="hidden items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 sm:inline-flex dark:border-emerald-400/30 dark:text-emerald-300"
               >
                 <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden="true"></span>
-                <iconify-icon icon="solar:server-square-bold-duotone" class="text-base" aria-hidden="true"></iconify-icon>
+                <i class="fa-solid fa-server text-sm" aria-hidden="true"></i>
                 <span class="hidden lg:inline">Uptime</span>
               </a>
               <button
@@ -174,12 +175,7 @@
                 @click="mobileOpen = !mobileOpen"
                 aria-label="Buka menu"
               >
-                <svg v-if="!mobileOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12" />
-                </svg>
+                <i :class="mobileOpen ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl'" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -200,7 +196,7 @@
               class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
             >
               <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden="true"></span>
-              <iconify-icon icon="solar:server-square-bold-duotone" class="text-lg" aria-hidden="true"></iconify-icon>
+              <i class="fa-solid fa-server text-base" aria-hidden="true"></i>
               Server Uptime
             </a>
           </nav>
@@ -211,7 +207,7 @@
         <section class="section-pad relative overflow-hidden">
           <div class="mx-auto max-w-6xl px-6">
             <a href="index.html" class="reveal inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">
-              <iconify-icon icon="solar:arrow-left-linear" aria-hidden="true"></iconify-icon>
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
               Kembali ke Beranda
             </a>
             <div class="reveal mt-6" style="transition-delay: 0.06s">
@@ -244,18 +240,18 @@
                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div v-else class="grid h-full w-full place-items-center bg-gradient-to-br from-blue-500 to-teal-400 text-4xl text-white">
-                    <iconify-icon icon="solar:diploma-verified-bold-duotone" aria-hidden="true"></iconify-icon>
+                    <i class="fa-solid fa-award" aria-hidden="true"></i>
                   </div>
                   <span
                     v-if="cert.rank"
                     class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold shadow-sm"
                     :class="rankMeta(cert.rank).classes"
                   >
-                    <iconify-icon icon="solar:cup-star-bold" aria-hidden="true"></iconify-icon>
+                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
                     {{ rankMeta(cert.rank).label }}
                   </span>
                   <span class="absolute inset-0 grid place-items-center bg-black/0 text-white opacity-0 transition group-hover:bg-black/20 group-hover:opacity-100">
-                    <iconify-icon icon="solar:eye-bold" class="text-2xl" aria-hidden="true"></iconify-icon>
+                    <i class="fa-solid fa-eye text-2xl" aria-hidden="true"></i>
                   </span>
                 </a>
 
@@ -277,7 +273,7 @@
                       class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
                     >
                       Lihat Sertifikat
-                      <iconify-icon icon="solar:arrow-right-up-linear" aria-hidden="true"></iconify-icon>
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                     <a
                       v-if="cert.pdf"
@@ -287,7 +283,7 @@
                       class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:underline dark:text-slate-400"
                     >
                       Unduh PDF
-                      <iconify-icon icon="solar:download-linear" aria-hidden="true"></iconify-icon>
+                      <i class="fa-solid fa-download" aria-hidden="true"></i>
                     </a>
                   </div>
                 </div>
@@ -313,7 +309,7 @@
                 rel="noopener"
                 class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/20"
               >
-                <iconify-icon :icon="contact.icon" class="text-xl" :class="contact.iconClass" aria-hidden="true"></iconify-icon>
+                <i :class="[contact.icon, contact.iconClass, 'text-xl']" aria-hidden="true"></i>
                 {{ contact.label }}
               </a>
             </div>
@@ -323,7 +319,6 @@
     </div>
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     <script src="assets/js/site-data.js"></script>
     <script>
@@ -352,12 +347,12 @@
             ],
             certificates: window.SITE_CERTIFICATES,
             contacts: [
-              { label: "WhatsApp", href: "https://wa.me/6285608764149", icon: "logos:whatsapp-icon" },
-              { label: "Portfolio", href: "https://www.zdnnaaf.my.id/", icon: "solar:global-bold-duotone" },
-              { label: "Instagram", href: "https://instagram.com/zdnnaaf_", icon: "skill-icons:instagram" },
-              { label: "LinkedIn", href: "https://www.linkedin.com/in/zidan-nafiil-64213338a/", icon: "skill-icons:linkedin" },
-              { label: "CodeBoost Creative", href: "https://www.codeboost.id", icon: "solar:code-square-bold-duotone" },
-              { label: "Server Uptime", href: "https://stats.uptimerobot.com/Yy3IzSOPV2", icon: "solar:server-square-bold-duotone", iconClass: "text-emerald-400" },
+              { label: "WhatsApp", href: "https://wa.me/6285608764149", icon: "fa-brands fa-whatsapp", iconClass: "text-emerald-400" },
+              { label: "Portfolio", href: "https://www.zdnnaaf.my.id/", icon: "fa-solid fa-globe" },
+              { label: "Instagram", href: "https://instagram.com/zdnnaaf_", icon: "fa-brands fa-instagram", iconClass: "text-pink-400" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/in/zidan-nafiil-64213338a/", icon: "fa-brands fa-linkedin", iconClass: "text-sky-400" },
+              { label: "CodeBoost Creative", href: "https://www.codeboost.id", icon: "fa-solid fa-code" },
+              { label: "Server Uptime", href: "https://stats.uptimerobot.com/Yy3IzSOPV2", icon: "fa-solid fa-server", iconClass: "text-emerald-400" },
             ],
           };
         },
